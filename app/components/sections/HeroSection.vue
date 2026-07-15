@@ -22,6 +22,11 @@ const props = defineProps<{
   pending: boolean
 }>()
 
+const {
+  locale,
+  t,
+} = useI18n()
+
 const releaseUrl = computed(
   () =>
     props.release?.downloadUrl
@@ -34,9 +39,18 @@ const version = computed(
     ?? 'v0.1.0',
 )
 
+const numberLocale = computed(
+  () =>
+    locale.value === 'fr'
+      ? 'fr-FR'
+      : 'en-US',
+)
+
 const downloadCount = computed(
   () =>
-    new Intl.NumberFormat('fr-FR').format(
+    new Intl.NumberFormat(
+      numberLocale.value,
+    ).format(
       props.release?.totalDownloads
       ?? 0,
     ),
@@ -48,46 +62,71 @@ const formattedSize = computed(() => {
     ?? 0
 
   if (!size) {
-    return 'Paquet Debian'
+    return t('hero.preview.package')
   }
 
-  return `${(
+  const megabytes =
     size
     / 1024
     / 1024
-  ).toFixed(1)} Mo`
+
+  const formattedMegabytes =
+    new Intl.NumberFormat(
+      numberLocale.value,
+      {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      },
+    ).format(megabytes)
+
+  return `${formattedMegabytes} ${t(
+    'hero.preview.sizeUnit',
+  )}`
 })
 
-const historyItems = [
+const historyItems = computed(() => [
   {
-    type: 'Texte',
-    value:
-      'Votre presse-papiers, toujours prêt.',
+    type: t(
+      'hero.preview.items.textType',
+    ),
+    value: t(
+      'hero.preview.items.textValue',
+    ),
     icon: Clipboard,
-    time: 'À l’instant',
+    time: t(
+      'hero.preview.items.now',
+    ),
   },
   {
-    type: 'Lien',
+    type: t(
+      'hero.preview.items.linkType',
+    ),
     value:
       'https://github.com/Hen17Ry/cliph',
     icon: Search,
     time: '2 min',
   },
   {
-    type: 'Image',
-    value:
-      'capture-ecran-cliph.png',
+    type: t(
+      'hero.preview.items.imageType',
+    ),
+    value: t(
+      'hero.preview.items.imageValue',
+    ),
     icon: Image,
     time: '8 min',
   },
   {
-    type: 'Fichier',
-    value:
-      'presentation-projet.pdf',
+    type: t(
+      'hero.preview.items.fileType',
+    ),
+    value: t(
+      'hero.preview.items.fileValue',
+    ),
     icon: FileText,
     time: '14 min',
   },
-]
+])
 </script>
 
 <template>
@@ -163,7 +202,7 @@ const historyItems = [
             />
           </span>
 
-          Disponible pour Linux
+          {{ t('hero.badge') }}
 
           <span class="text-white/25">
             •
@@ -183,15 +222,14 @@ const historyItems = [
             text-white
           "
         >
-          Plus qu’un
+          {{ t('hero.titleBefore') }}
           <span class="text-gradient">
-            historique.
+            {{ t('hero.titleAccent') }}
           </span>
 
           <br>
 
-          Votre mémoire
-          de copie.
+          {{ t('hero.titleAfter') }}
         </h1>
 
         <p
@@ -202,11 +240,7 @@ const historyItems = [
             leading-8 text-white/52
           "
         >
-          ClipH conserve intelligemment les
-          textes, images, liens et fichiers que
-          vous copiez. Retrouvez-les en une
-          seconde grâce à un raccourci global,
-          sans compte et sans cloud imposé.
+          {{ t('hero.description') }}
         </p>
 
         <div
@@ -221,7 +255,10 @@ const historyItems = [
             :href="releaseUrl"
             :loading="pending"
             :label="
-              `Télécharger ${version}`
+              t(
+                'common.downloadVersion',
+                { version },
+              )
             "
           />
 
@@ -238,7 +275,7 @@ const historyItems = [
               hover:text-white
             "
           >
-            Découvrir ClipH
+            {{ t('hero.discover') }}
 
             <span
               aria-hidden="true"
@@ -271,7 +308,7 @@ const historyItems = [
               "
             />
 
-            Ubuntu et Debian
+            {{ t('hero.ubuntuDebian') }}
           </span>
 
           <span
@@ -284,7 +321,7 @@ const historyItems = [
               "
             />
 
-            Données locales
+            {{ t('hero.localData') }}
           </span>
 
           <span
@@ -297,7 +334,7 @@ const historyItems = [
               "
             />
 
-            Open source
+            {{ t('hero.openSource') }}
           </span>
         </div>
       </div>
@@ -407,7 +444,7 @@ const historyItems = [
                     text-white/28
                   "
                 >
-                  Rechercher dans l’historique
+                  {{ t('hero.preview.search') }}
                 </span>
 
                 <kbd
@@ -447,7 +484,7 @@ const historyItems = [
                       text-black
                     "
                   >
-                    Historique
+                    {{ t('hero.preview.history') }}
                   </button>
 
                   <button
@@ -458,7 +495,7 @@ const historyItems = [
                       font-medium text-white/35
                     "
                   >
-                    Emojis
+                    {{ t('hero.preview.emojis') }}
                   </button>
                 </div>
 
@@ -568,7 +605,7 @@ const historyItems = [
               text-white/30
             "
           >
-            Téléchargements
+            {{ t('hero.preview.downloads') }}
           </div>
 
           <div

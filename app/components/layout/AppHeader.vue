@@ -10,27 +10,57 @@ import AppLogo from
 
 const menuIsOpen = ref(false)
 
-const navigation = [
+const {
+  locale,
+  setLocale,
+  t,
+} = useI18n()
+
+const navigation = computed(() => [
   {
-    label: 'Fonctionnalités',
+    label: t('nav.features'),
     href: '#features',
   },
   {
-    label: 'Utilisation',
+    label: t('nav.usage'),
     href: '#usage',
   },
   {
-    label: 'Technologies',
+    label: t('nav.technology'),
     href: '#technology',
   },
   {
-    label: 'Télécharger',
+    label: t('nav.download'),
     href: '#download',
   },
-]
+])
+
+const targetLocale = computed<'fr' | 'en'>(
+  () =>
+    locale.value === 'fr'
+      ? 'en'
+      : 'fr',
+)
+
+const languageButtonLabel = computed(
+  () =>
+    targetLocale.value.toUpperCase(),
+)
+
+const languageButtonAriaLabel = computed(
+  () =>
+    targetLocale.value === 'en'
+      ? t('aria.switchEnglish')
+      : t('aria.switchFrench'),
+)
 
 function closeMenu() {
   menuIsOpen.value = false
+}
+
+async function switchLanguage() {
+  await setLocale(targetLocale.value)
+  closeMenu()
 }
 </script>
 
@@ -48,11 +78,11 @@ function closeMenu() {
         justify-between rounded-full
         px-4 md:px-6
       "
-      aria-label="Navigation principale"
+      :aria-label="t('aria.navigation')"
     >
       <a
         href="#top"
-        aria-label="Accueil ClipH"
+        :aria-label="t('aria.home')"
         @click="closeMenu"
       >
         <AppLogo />
@@ -81,6 +111,22 @@ function closeMenu() {
       </div>
 
       <div class="flex items-center gap-2">
+        <button
+          type="button"
+          class="
+            grid h-10 min-w-10 place-items-center
+            rounded-full border border-white/10
+            px-3 text-xs font-bold
+            text-white/65 transition
+            hover:bg-white/7 hover:text-white
+          "
+          :aria-label="languageButtonAriaLabel"
+          :title="languageButtonAriaLabel"
+          @click="switchLanguage"
+        >
+          {{ languageButtonLabel }}
+        </button>
+
         <a
           href="https://github.com/Hen17Ry/cliph"
           target="_blank"
@@ -91,7 +137,7 @@ function closeMenu() {
             transition
             hover:bg-white/7 hover:text-white
           "
-          aria-label="Voir ClipH sur GitHub"
+          :aria-label="t('aria.github')"
         >
           <Github class="size-4.5" />
         </a>
@@ -106,7 +152,7 @@ function closeMenu() {
             sm:inline-flex
           "
         >
-          Télécharger
+          {{ t('nav.download') }}
         </a>
 
         <button
@@ -117,7 +163,11 @@ function closeMenu() {
             transition hover:bg-white/7
             lg:hidden
           "
-          aria-label="Ouvrir le menu"
+          :aria-label="
+            menuIsOpen
+              ? t('aria.closeMenu')
+              : t('aria.openMenu')
+          "
           :aria-expanded="menuIsOpen"
           @click="menuIsOpen = !menuIsOpen"
         >

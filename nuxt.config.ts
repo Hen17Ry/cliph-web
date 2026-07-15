@@ -7,6 +7,38 @@ export default defineNuxtConfig({
     enabled: true,
   },
 
+  modules: [
+    '@nuxtjs/i18n',
+  ],
+
+  i18n: {
+    strategy: 'prefix_except_default',
+    defaultLocale: 'fr',
+    langDir: 'locales',
+
+    locales: [
+      {
+        code: 'fr',
+        language: 'fr-FR',
+        name: 'Français',
+        file: 'fr.json',
+      },
+      {
+        code: 'en',
+        language: 'en-US',
+        name: 'English',
+        file: 'en.json',
+      },
+    ],
+
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'cliph_locale',
+      redirectOn: 'root',
+      fallbackLocale: 'fr',
+    },
+  },
+
   css: [
     '~/assets/css/main.css',
   ],
@@ -19,34 +51,24 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: {
-        lang: 'fr',
-      },
-
       title: 'ClipH',
 
       meta: [
         {
-          name: 'description',
-          content:
-            'ClipH est un gestionnaire moderne et persistant de presse-papiers pour Linux. Retrouvez facilement vos textes, images et fichiers copiés.',
-        },
-        {
           name: 'theme-color',
           content: '#050505',
         },
+      ],
+
+      link: [
         {
-          property: 'og:title',
-          content: 'ClipH — Votre presse-papiers, toujours prêt',
+          rel: 'icon',
+          type: 'image/png',
+          href: '/logo.png',
         },
         {
-          property: 'og:description',
-          content:
-            'Historique persistant, recherche rapide et insertion simplifiée pour Linux.',
-        },
-        {
-          property: 'og:type',
-          content: 'website',
+          rel: 'apple-touch-icon',
+          href: '/logo.png',
         },
       ],
     },

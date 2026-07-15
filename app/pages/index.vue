@@ -24,6 +24,39 @@ import type {
 } from '~/types/release'
 
 const {
+  locale,
+  t,
+} = useI18n()
+
+useHead(() => ({
+  htmlAttrs: {
+    lang:
+      locale.value === 'fr'
+        ? 'fr-FR'
+        : 'en-US',
+  },
+}))
+
+useSeoMeta({
+  title: () =>
+    t('seo.title'),
+
+  description: () =>
+    t('seo.description'),
+
+  ogTitle: () =>
+    t('seo.ogTitle'),
+
+  ogDescription: () =>
+    t('seo.ogDescription'),
+
+  ogType: 'website',
+
+  twitterCard:
+    'summary_large_image',
+})
+
+const {
   data: release,
   pending,
 } = await useFetch<ReleaseInfo>(
@@ -33,48 +66,72 @@ const {
   },
 )
 
-const features = [
+const features = computed(() => [
   {
-    title: 'Historique persistant',
-    description:
-      'Retrouvez vos anciens contenus copiés, même après avoir redémarré votre ordinateur.',
+    title: t(
+      'features.items.history.title',
+    ),
+    description: t(
+      'features.items.history.description',
+    ),
     icon: Database,
   },
   {
-    title: 'Recherche instantanée',
-    description:
-      'Recherchez rapidement un texte, un lien ou un fichier dans votre historique.',
+    title: t(
+      'features.items.search.title',
+    ),
+    description: t(
+      'features.items.search.description',
+    ),
     icon: Search,
   },
   {
-    title: 'Contenus multiples',
-    description:
-      'ClipH prend en charge les textes, contenus riches, images et fichiers.',
+    title: t(
+      'features.items.content.title',
+    ),
+    description: t(
+      'features.items.content.description',
+    ),
     icon: FileImage,
   },
   {
-    title: 'Raccourci global',
-    description:
-      'Affichez ou masquez ClipH depuis n’importe quelle application avec Super + H.',
+    title: t(
+      'features.items.shortcut.title',
+    ),
+    description: t(
+      'features.items.shortcut.description',
+    ),
     icon: Keyboard,
   },
   {
-    title: 'Données privées',
-    description:
-      'Le contenu de votre presse-papiers reste stocké localement sur votre appareil.',
+    title: t(
+      'features.items.privacy.title',
+    ),
+    description: t(
+      'features.items.privacy.description',
+    ),
     icon: ShieldCheck,
   },
   {
-    title: 'Rapide et natif',
-    description:
-      'Une application Linux légère développée en Rust avec GTK et Libadwaita.',
+    title: t(
+      'features.items.native.title',
+    ),
+    description: t(
+      'features.items.native.description',
+    ),
     icon: Zap,
   },
-]
+])
 
 const releaseUrl = computed(
   () =>
     release.value?.downloadUrl
+    ?? 'https://github.com/Hen17Ry/cliph/releases',
+)
+
+const releaseNotesUrl = computed(
+  () =>
+    release.value?.releaseUrl
     ?? 'https://github.com/Hen17Ry/cliph/releases',
 )
 
@@ -86,7 +143,11 @@ const version = computed(
 
 const totalDownloads = computed(
   () =>
-    new Intl.NumberFormat('fr-FR').format(
+    new Intl.NumberFormat(
+      locale.value === 'fr'
+        ? 'fr-FR'
+        : 'en-US',
+    ).format(
       release.value?.totalDownloads
       ?? 0,
     ),
@@ -108,7 +169,7 @@ const totalDownloads = computed(
     >
       <div class="page-container">
         <div class="section-label">
-          Fonctionnalités
+          {{ t('features.label') }}
         </div>
 
         <div
@@ -127,9 +188,9 @@ const totalDownloads = computed(
                 tracking-[-0.06em]
               "
             >
-              Tout ce que vous copiez.
+              {{ t('features.title') }}
               <span class="text-white/28">
-                Toujours à portée de main.
+                {{ t('features.titleMuted') }}
               </span>
             </h2>
           </div>
@@ -142,11 +203,7 @@ const totalDownloads = computed(
               lg:justify-self-end
             "
           >
-            ClipH transforme le presse-papiers
-            traditionnel de Linux en un véritable
-            espace de travail. Copiez normalement :
-            ClipH s’occupe de préserver et
-            d’organiser votre historique.
+            {{ t('features.description') }}
           </p>
         </div>
 
@@ -228,7 +285,7 @@ const totalDownloads = computed(
           "
         >
           <div class="section-label">
-            Simple à utiliser
+            {{ t('usage.label') }}
           </div>
 
           <h2
@@ -240,9 +297,9 @@ const totalDownloads = computed(
               tracking-[-0.065em]
             "
           >
-            Copier. Retrouver.
+            {{ t('usage.title') }}
             <span class="text-white/28">
-              Réutiliser.
+              {{ t('usage.titleMuted') }}
             </span>
           </h2>
 
@@ -279,7 +336,7 @@ const totalDownloads = computed(
                   mt-2 text-2xl font-bold
                 "
               >
-                Copiez
+                {{ t('usage.copy.title') }}
               </h3>
 
               <p
@@ -288,8 +345,7 @@ const totalDownloads = computed(
                   text-white/42
                 "
               >
-                Continuez à utiliser
-                Ctrl + C normalement.
+                {{ t('usage.copy.description') }}
               </p>
             </article>
 
@@ -320,7 +376,7 @@ const totalDownloads = computed(
                   mt-2 text-2xl font-bold
                 "
               >
-                Ouvrez ClipH
+                {{ t('usage.open.title') }}
               </h3>
 
               <p
@@ -329,8 +385,7 @@ const totalDownloads = computed(
                   text-white/42
                 "
               >
-                Appuyez sur Super + H
-                depuis n’importe où.
+                {{ t('usage.open.description') }}
               </p>
             </article>
 
@@ -361,7 +416,7 @@ const totalDownloads = computed(
                   mt-2 text-2xl font-bold
                 "
               >
-                Réutilisez
+                {{ t('usage.reuse.title') }}
               </h3>
 
               <p
@@ -370,8 +425,7 @@ const totalDownloads = computed(
                   text-white/42
                 "
               >
-                Sélectionnez votre contenu
-                et collez-le immédiatement.
+                {{ t('usage.reuse.description') }}
               </p>
             </article>
           </div>
@@ -392,7 +446,7 @@ const totalDownloads = computed(
         >
           <div>
             <div class="section-label">
-              Conçu pour Linux
+              {{ t('technology.label') }}
             </div>
 
             <h2
@@ -403,9 +457,7 @@ const totalDownloads = computed(
                 tracking-[-0.06em]
               "
             >
-              Natif, rapide
-              et respectueux
-              de votre vie privée.
+              {{ t('technology.title') }}
             </h2>
 
             <p
@@ -415,12 +467,7 @@ const totalDownloads = computed(
                 text-white/45
               "
             >
-              ClipH est développé avec des
-              technologies modernes et natives
-              de l’écosystème Linux. Il ne
-              nécessite aucun compte et ne
-              transmet pas le contenu copié vers
-              un serveur externe.
+              {{ t('technology.description') }}
             </p>
           </div>
 
@@ -478,7 +525,7 @@ const totalDownloads = computed(
                 tracking-[-0.045em]
               "
             >
-              Aucun cloud imposé
+              {{ t('technology.noCloud.title') }}
             </h3>
 
             <p
@@ -488,9 +535,7 @@ const totalDownloads = computed(
                 text-white/42
               "
             >
-              Votre historique reste sur votre
-              ordinateur. Vous gardez le contrôle
-              de vos données personnelles.
+              {{ t('technology.noCloud.description') }}
             </p>
           </div>
 
@@ -512,7 +557,7 @@ const totalDownloads = computed(
                 tracking-[-0.045em]
               "
             >
-              Stockage persistant
+              {{ t('technology.storage.title') }}
             </h3>
 
             <p
@@ -522,9 +567,7 @@ const totalDownloads = computed(
                 text-white/42
               "
             >
-              Une base SQLite locale conserve
-              votre historique de façon fiable
-              et légère.
+              {{ t('technology.storage.description') }}
             </p>
           </div>
         </div>
@@ -567,7 +610,7 @@ const totalDownloads = computed(
                 section-label justify-center
               "
             >
-              Télécharger ClipH
+              {{ t('download.label') }}
             </div>
 
             <h2
@@ -580,8 +623,7 @@ const totalDownloads = computed(
                 tracking-[-0.07em]
               "
             >
-              Votre presse-papiers
-              mérite mieux.
+              {{ t('download.title') }}
             </h2>
 
             <p
@@ -592,10 +634,7 @@ const totalDownloads = computed(
                 text-white/45
               "
             >
-              Téléchargez ClipH pour Ubuntu
-              et Debian. Aucun compte, aucun
-              abonnement et aucune compilation
-              nécessaire.
+              {{ t('download.description') }}
             </p>
 
             <div
@@ -607,7 +646,10 @@ const totalDownloads = computed(
                 :href="releaseUrl"
                 :loading="pending"
                 :label="
-                  `Télécharger ${version}`
+                  t(
+                    'common.downloadVersion',
+                    { version },
+                  )
                 "
               />
             </div>
@@ -620,16 +662,23 @@ const totalDownloads = computed(
               "
             >
               <span>
-                Paquet AMD64 `.deb`
+                {{ t('download.package') }}
               </span>
 
               <span>
-                {{ totalDownloads }}
-                téléchargements
+                {{
+                  t(
+                    'download.downloads',
+                    {
+                      count:
+                        totalDownloads,
+                    },
+                  )
+                }}
               </span>
 
               <span>
-                Licence MIT
+                {{ t('download.license') }}
               </span>
             </div>
           </div>
@@ -681,12 +730,12 @@ const totalDownloads = computed(
           </a>
 
           <a
-            :href="release?.releaseUrl"
+            :href="releaseNotesUrl"
             target="_blank"
             rel="noopener noreferrer"
             class="hover:text-white"
           >
-            Notes de version
+            {{ t('footer.releaseNotes') }}
           </a>
         </div>
       </div>

@@ -1,0 +1,128 @@
+{
+  "seo": {
+    "title": "ClipH",
+    "description": "ClipH is a modern and persistent clipboard manager for Linux. Quickly find the text, images and files you copied.",
+    "ogTitle": "ClipH — Your clipboard, always ready",
+    "ogDescription": "Persistent history, fast search and simplified clipboard reuse for Linux."
+  },
+  "common": {
+    "downloadVersion": "Download {version}"
+  },
+  "nav": {
+    "features": "Features",
+    "usage": "How it works",
+    "technology": "Technology",
+    "download": "Download"
+  },
+  "aria": {
+    "navigation": "Main navigation",
+    "home": "ClipH home",
+    "github": "View ClipH on GitHub",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchEnglish": "Display the website in English",
+    "switchFrench": "Display the website in French"
+  },
+  "hero": {
+    "badge": "Available for Linux",
+    "titleBefore": "More than a",
+    "titleAccent": "history.",
+    "titleAfter": "Your clipboard memory.",
+    "description": "ClipH intelligently keeps the text, images, links and files you copy. Find them in seconds using a global shortcut, with no account and no forced cloud storage.",
+    "discover": "Discover ClipH",
+    "ubuntuDebian": "Ubuntu and Debian",
+    "localData": "Local data",
+    "openSource": "Open source",
+    "preview": {
+      "search": "Search clipboard history",
+      "history": "History",
+      "emojis": "Emojis",
+      "downloads": "Downloads",
+      "package": "Debian package",
+      "sizeUnit": "MB",
+      "items": {
+        "textType": "Text",
+        "textValue": "Your clipboard, always ready.",
+        "linkType": "Link",
+        "imageType": "Image",
+        "imageValue": "cliph-screenshot.png",
+        "fileType": "File",
+        "fileValue": "project-presentation.pdf",
+        "now": "Just now"
+      }
+    }
+  },
+  "features": {
+    "label": "Features",
+    "title": "Everything you copy.",
+    "titleMuted": "Always within reach.",
+    "description": "ClipH turns the traditional Linux clipboard into a real workspace. Keep copying normally while ClipH preserves and organizes your history.",
+    "items": {
+      "history": {
+        "title": "Persistent history",
+        "description": "Find previously copied content even after restarting your computer."
+      },
+      "search": {
+        "title": "Instant search",
+        "description": "Quickly search for text, links or files inside your clipboard history."
+      },
+      "content": {
+        "title": "Multiple content types",
+        "description": "ClipH supports plain text, rich content, images and files."
+      },
+      "shortcut": {
+        "title": "Global shortcut",
+        "description": "Show or hide ClipH from any application using Super + H."
+      },
+      "privacy": {
+        "title": "Private data",
+        "description": "Your clipboard content remains stored locally on your device."
+      },
+      "native": {
+        "title": "Fast and native",
+        "description": "A lightweight Linux application built with Rust, GTK and Libadwaita."
+      }
+    }
+  },
+  "usage": {
+    "label": "Easy to use",
+    "title": "Copy. Find.",
+    "titleMuted": "Reuse.",
+    "copy": {
+      "title": "Copy",
+      "description": "Continue using Ctrl + C as usual."
+    },
+    "open": {
+      "title": "Open ClipH",
+      "description": "Press Super + H from anywhere."
+    },
+    "reuse": {
+      "title": "Reuse",
+      "description": "Select your content and paste it immediately."
+    }
+  },
+  "technology": {
+    "label": "Built for Linux",
+    "title": "Native, fast and respectful of your privacy.",
+    "description": "ClipH is built with modern technologies native to the Linux ecosystem. It requires no account and never sends your copied content to an external server.",
+    "noCloud": {
+      "title": "No forced cloud",
+      "description": "Your clipboard history remains on your computer, keeping you in control of your personal data."
+    },
+    "storage": {
+      "title": "Persistent storage",
+      "description": "A local SQLite database keeps your history reliable and lightweight."
+    }
+  },
+  "download": {
+    "label": "Download ClipH",
+    "title": "Your clipboard deserves better.",
+    "description": "Download ClipH for Ubuntu and Debian. No account, subscription or compilation required.",
+    "package": "AMD64 `.deb` package",
+    "downloads": "{count} downloads",
+    "license": "MIT License"
+  },
+  "footer": {
+    "releaseNotes": "Release notes"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "seo": {
+    "title": "ClipH",
+    "description": "ClipH est un gestionnaire moderne et persistant de presse-papiers pour Linux. Retrouvez facilement vos textes, images et fichiers copiés.",
+    "ogTitle": "ClipH — Votre presse-papiers, toujours prêt",
+    "ogDescription": "Historique persistant, recherche rapide et insertion simplifiée pour Linux."
+  },
+  "common": {
+    "downloadVersion": "Télécharger {version}"
+  },
+  "nav": {
+    "features": "Fonctionnalités",
+    "usage": "Utilisation",
+    "technology": "Technologies",
+    "download": "Télécharger"
+  },
+  "aria": {
+    "navigation": "Navigation principale",
+    "home": "Accueil ClipH",
+    "github": "Voir ClipH sur GitHub",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "switchEnglish": "Afficher le site en anglais",
+    "switchFrench": "Afficher le site en français"
+  },
+  "hero": {
+    "badge": "Disponible pour Linux",
+    "titleBefore": "Plus qu’un",
+    "titleAccent": "historique.",
+    "titleAfter": "Votre mémoire de copie.",
+    "description": "ClipH conserve intelligemment les textes, images, liens et fichiers que vous copiez. Retrouvez-les en une seconde grâce à un raccourci global, sans compte et sans cloud imposé.",
+    "discover": "Découvrir ClipH",
+    "ubuntuDebian": "Ubuntu et Debian",
+    "localData": "Données locales",
+    "openSource": "Open source",
+    "preview": {
+      "search": "Rechercher dans l’historique",
+      "history": "Historique",
+      "emojis": "Emojis",
+      "downloads": "Téléchargements",
+      "package": "Paquet Debian",
+      "sizeUnit": "Mo",
+      "items": {
+        "textType": "Texte",
+        "textValue": "Votre presse-papiers, toujours prêt.",
+        "linkType": "Lien",
+        "imageType": "Image",
+        "imageValue": "capture-ecran-cliph.png",
+        "fileType": "Fichier",
+        "fileValue": "presentation-projet.pdf",
+        "now": "À l’instant"
+      }
+    }
+  },
+  "features": {
+    "label": "Fonctionnalités",
+    "title": "Tout ce que vous copiez.",
+    "titleMuted": "Toujours à portée de main.",
+    "description": "ClipH transforme le presse-papiers traditionnel de Linux en un véritable espace de travail. Copiez normalement : ClipH s’occupe de préserver et d’organiser votre historique.",
+    "items": {
+      "history": {
+        "title": "Historique persistant",
+        "description": "Retrouvez vos anciens contenus copiés, même après avoir redémarré votre ordinateur."
+      },
+      "search": {
+        "title": "Recherche instantanée",
+        "description": "Recherchez rapidement un texte, un lien ou un fichier dans votre historique."
+      },
+      "content": {
+        "title": "Contenus multiples",
+        "description": "ClipH prend en charge les textes, contenus riches, images et fichiers."
+      },
+      "shortcut": {
+        "title": "Raccourci global",
+        "description": "Affichez ou masquez ClipH depuis n’importe quelle application avec Super + H."
+      },
+      "privacy": {
+        "title": "Données privées",
+        "description": "Le contenu de votre presse-papiers reste stocké localement sur votre appareil."
+      },
+      "native": {
+        "title": "Rapide et natif",
+        "description": "Une application Linux légère développée en Rust avec GTK et Libadwaita."
+      }
+    }
+  },
+  "usage": {
+    "label": "Simple à utiliser",
+    "title": "Copier. Retrouver.",
+    "titleMuted": "Réutiliser.",
+    "copy": {
+      "title": "Copiez",
+      "description": "Continuez à utiliser Ctrl + C normalement."
+    },
+    "open": {
+      "title": "Ouvrez ClipH",
+      "description": "Appuyez sur Super + H depuis n’importe où."
+    },
+    "reuse": {
+      "title": "Réutilisez",
+      "description": "Sélectionnez votre contenu et collez-le immédiatement."
+    }
+  },
+  "technology": {
+    "label": "Conçu pour Linux",
+    "title": "Natif, rapide et respectueux de votre vie privée.",
+    "description": "ClipH est développé avec des technologies modernes et natives de l’écosystème Linux. Il ne nécessite aucun compte et ne transmet pas le contenu copié vers un serveur externe.",
+    "noCloud": {
+      "title": "Aucun cloud imposé",
+      "description": "Votre historique reste sur votre ordinateur. Vous gardez le contrôle de vos données personnelles."
+    },
+    "storage": {
+      "title": "Stockage persistant",
+      "description": "Une base SQLite locale conserve votre historique de façon fiable et légère."
+    }
+  },
+  "download": {
+    "label": "Télécharger ClipH",
+    "title": "Votre presse-papiers mérite mieux.",
+    "description": "Téléchargez ClipH pour Ubuntu et Debian. Aucun compte, aucun abonnement et aucune compilation nécessaire.",
+    "package": "Paquet AMD64 `.deb`",
+    "downloads": "{count} téléchargements",
+    "license": "Licence MIT"
+  },
+  "footer": {
+    "releaseNotes": "Notes de version"
+  }
+}
