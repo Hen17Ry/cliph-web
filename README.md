@@ -1,75 +1,73 @@
-# Nuxt Minimal Starter
+# ClipH Web
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Site officiel de ClipH, le gestionnaire de presse-papiers moderne et persistant pour Linux.
 
-## Setup
+## Fonctionnalités du site
 
-Make sure to install dependencies:
+- présentation de ClipH et de ses fonctionnalités ;
+- récupération automatique de la dernière release GitHub ;
+- téléchargement des paquets Flatpak et Debian ;
+- téléchargement des empreintes SHA-256 ;
+- guide d’installation par distribution Linux ;
+- documentation de prise en main et de dépannage ;
+- interface bilingue français/anglais ;
+- design responsive.
+
+## Stack
+
+- Nuxt 4 ;
+- Vue 3 ;
+- TypeScript strict ;
+- Tailwind CSS 4 ;
+- Nuxt i18n ;
+- Lucide Vue ;
+- GSAP.
+
+## Installation locale
+
+Prérequis :
+
+- Node.js récent ;
+- pnpm.
 
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+pnpm dev
 ```
 
-## Development Server
+Le serveur de développement est disponible sur :
 
-Start the development server on `http://localhost:3000`:
+```text
+http://localhost:3000
+```
+
+## Validation
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+pnpm build
 ```
 
 ## Production
 
-Build the application for production:
-
 ```bash
-# npm
-npm run build
-
-# pnpm
 pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
 pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Données de release
+
+L’endpoint interne `/api/release` interroge les releases publiques du dépôt :
+
+```text
+Hen17Ry/cliph
+```
+
+Il expose automatiquement :
+
+- le bundle `.flatpak` ;
+- son empreinte `.flatpak.sha256` ;
+- le paquet `_amd64.deb` ;
+- son empreinte `_amd64.deb.sha256` ;
+- le script `install-cliph.sh`.
+
+Les réponses sont mises en cache pendant 15 minutes afin de limiter les appels à l’API GitHub.
