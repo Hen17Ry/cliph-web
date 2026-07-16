@@ -13,20 +13,39 @@ interface GitHubRelease {
   assets: GitHubAsset[]
 }
 
-const REPOSITORY = 'Hen17Ry/cliph'
+interface ReleaseAsset {
+  available: boolean
+  filename: string
+  downloadUrl: string
+  downloadCount: number
+  size: number
+}
 
+const REPOSITORY = 'Hen17Ry/cliph'
 const RELEASES_URL =
   `https://github.com/${REPOSITORY}/releases`
-
-const FALLBACK_VERSION = 'v0.1.0'
-
-const FALLBACK_FILENAME =
-  'cliph_0.1.0_amd64.deb'
+const FALLBACK_VERSION = 'v0.2.0'
 
 const githubHeaders = {
   Accept: 'application/vnd.github+json',
   'X-GitHub-Api-Version': '2022-11-28',
   'User-Agent': 'cliph-official-website',
+}
+
+function toReleaseAsset(
+  asset: GitHubAsset | undefined,
+): ReleaseAsset | null {
+  if (!asset) {
+    return null
+  }
+
+  return {
+    available: true,
+    filename: asset.name,
+    downloadUrl: asset.browser_download_url,
+    downloadCount: asset.download_count,
+    size: asset.size,
+  }
 }
 
 export default defineCachedEventHandler(
@@ -40,7 +59,6 @@ export default defineCachedEventHandler(
               headers: githubHeaders,
             },
           ),
-
           $fetch<GitHubRelease[]>(
             `https://api.github.com/repos/${REPOSITORY}/releases`,
             {
@@ -52,81 +70,79 @@ export default defineCachedEventHandler(
           ),
         ])
 
-      const debAsset =
-        latestRelease.assets.find(
-          asset =>
-            asset.name.endsWith('_amd64.deb'),
-        )
-        ?? latestRelease.assets.find(
-          asset =>
-            asset.name.endsWith('.deb'),
-        )
+      const findAsset = (
+        predicate: (asset: GitHubAsset) => boolean,
+      ) => latestRelease.assets.find(predicate)
 
-      const checksumAsset =
-        latestRelease.assets.find(
-          asset =>
-            asset.name === 'SHA256SUMS',
-        )
+      const flatpak = findAsset(asset =>
+        asset.name.endsWith('.flatpak'),
+      )
+      const flatpakChecksum = findAsset(asset =>
+        asset.name.endsWith('.flatpak.sha256'),
+      )
+      const deb = findAsset(asset =>
+        asset.name.endsWith('_amd64.deb'),
+      ) ?? findAsset(asset =>
+        asset.name.endsWith('.deb'),
+      )
+      const debChecksum = findAsset(asset =>
+        asset.name.endsWith('_amd64.deb.sha256'),
+      ) ?? findAsset(asset =>
+        asset.name.endsWith('.deb.sha256'),
+      )
+      const installer = findAsset(asset =>
+        asset.name === 'install-cliph.sh',
+      )
 
-      const totalDownloads =
-        releases.reduce(
-          (releaseTotal, release) => {
-            const releaseDownloads =
-              release.assets.reduce(
-                (assetTotal, asset) =>
-                  assetTotal
-                  + asset.download_count,
-                0,
-              )
+      const recommendedAsset = flatpak ?? deb
+      const recommendedChecksum = flatpak
+        ? flatpakChecksum
+        : debChecksum
 
-            return releaseTotal
-              + releaseDownloads
-          },
-          0,
-        )
-
-      if (!debAsset) {
-        return {
-          available: false,
-          version: latestRelease.tag_name,
-          releaseName:
-            latestRelease.name
-            ?? latestRelease.tag_name,
-          filename: FALLBACK_FILENAME,
-          downloadUrl: latestRelease.html_url,
-          releaseUrl: latestRelease.html_url,
-          downloadCount: 0,
-          totalDownloads,
-          size: 0,
-          publishedAt:
-            latestRelease.published_at,
-          checksumUrl:
-            checksumAsset
-              ?.browser_download_url
-            ?? null,
-        }
-      }
+      const totalDownloads = releases.reduce(
+        (releaseTotal, release) =>
+          releaseTotal
+          + release.assets.reduce(
+            (assetTotal, asset) =>
+              assetTotal + asset.download_count,
+            0,
+          ),
+        0,
+      )
 
       return {
-        available: true,
+        available: Boolean(recommendedAsset),
         version: latestRelease.tag_name,
         releaseName:
           latestRelease.name
           ?? latestRelease.tag_name,
-        filename: debAsset.name,
+        filename:
+          recommendedAsset?.name
+          ?? 'ClipH-0.2.0-x86_64.flatpak',
         downloadUrl:
-          debAsset.browser_download_url,
+          recommendedAsset?.browser_download_url
+          ?? latestRelease.html_url,
         releaseUrl: latestRelease.html_url,
         downloadCount:
-          debAsset.download_count,
+          recommendedAsset?.download_count
+          ?? 0,
         totalDownloads,
-        size: debAsset.size,
+        size: recommendedAsset?.size ?? 0,
         publishedAt:
           latestRelease.published_at,
         checksumUrl:
-          checksumAsset
+          recommendedChecksum
             ?.browser_download_url
           ?? null,
+        assets: {
+          flatpak: toReleaseAsset(flatpak),
+          flatpakChecksum:
+            toReleaseAsset(flatpakChecksum),
+          deb: toReleaseAsset(deb),
+          debChecksum:
+            toReleaseAsset(debChecksum),
+          installer: toReleaseAsset(installer),
+        },
       }
     }
     catch (error) {
@@ -140,7 +156,8 @@ export default defineCachedEventHandler(
         version: FALLBACK_VERSION,
         releaseName:
           `ClipH ${FALLBACK_VERSION}`,
-        filename: FALLBACK_FILENAME,
+        filename:
+          'ClipH-0.2.0-x86_64.flatpak',
         downloadUrl: RELEASES_URL,
         releaseUrl: RELEASES_URL,
         downloadCount: 0,
@@ -148,6 +165,13 @@ export default defineCachedEventHandler(
         size: 0,
         publishedAt: null,
         checksumUrl: null,
+        assets: {
+          flatpak: null,
+          flatpakChecksum: null,
+          deb: null,
+          debChecksum: null,
+          installer: null,
+        },
       }
     }
   },

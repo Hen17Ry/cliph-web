@@ -1,18 +1,18 @@
 {
   "seo": {
-    "title": "ClipH",
-    "description": "ClipH is a modern and persistent clipboard manager for Linux. Quickly find the text, images and files you copied.",
+    "title": "ClipH — Linux clipboard manager",
+    "description": "ClipH is a modern and persistent clipboard manager for Linux. Quickly find copied text, images, links and files.",
     "ogTitle": "ClipH — Your clipboard, always ready",
-    "ogDescription": "Persistent history, fast search and simplified clipboard reuse for Linux."
+    "ogDescription": "Persistent history, fast search, Flatpak and Debian packages for Linux."
   },
   "common": {
-    "downloadVersion": "Download {version}"
+    "downloadVersion": "Install {version}"
   },
   "nav": {
     "features": "Features",
     "usage": "How it works",
     "technology": "Technology",
-    "download": "Download"
+    "download": "Install"
   },
   "aria": {
     "navigation": "Main navigation",
@@ -28,17 +28,17 @@
     "titleBefore": "More than a",
     "titleAccent": "history.",
     "titleAfter": "Your clipboard memory.",
-    "description": "ClipH intelligently keeps the text, images, links and files you copy. Find them in seconds using a global shortcut, with no account and no forced cloud storage.",
-    "discover": "Discover ClipH",
-    "ubuntuDebian": "Ubuntu and Debian",
+    "description": "ClipH intelligently keeps the text, images, links and files you copy. Find them in seconds with Super + P, with no account and no forced cloud storage.",
+    "discover": "Getting started guide",
+    "ubuntuDebian": "Linux x86_64",
     "localData": "Local data",
     "openSource": "Open source",
     "preview": {
       "search": "Search clipboard history",
       "history": "History",
       "emojis": "Emojis",
-      "downloads": "Downloads",
-      "package": "Debian package",
+      "downloads": "downloads",
+      "package": "Recommended Flatpak",
       "sizeUnit": "MB",
       "items": {
         "textType": "Text",
@@ -64,15 +64,15 @@
       },
       "search": {
         "title": "Instant search",
-        "description": "Quickly search for text, links or files inside your clipboard history."
+        "description": "Quickly search for text, links, images or files inside your clipboard history."
       },
       "content": {
         "title": "Multiple content types",
-        "description": "ClipH supports plain text, rich content, images and files."
+        "description": "ClipH supports plain and rich text, images, links and files."
       },
       "shortcut": {
         "title": "Global shortcut",
-        "description": "Show or hide ClipH from any application using Super + H."
+        "description": "Show or hide ClipH from any application using Super + P."
       },
       "privacy": {
         "title": "Private data",
@@ -80,7 +80,7 @@
       },
       "native": {
         "title": "Fast and native",
-        "description": "A lightweight Linux application built with Rust, GTK and Libadwaita."
+        "description": "A lightweight Linux application built with Rust, GTK 4 and Libadwaita."
       }
     }
   },
@@ -94,7 +94,7 @@
     },
     "open": {
       "title": "Open ClipH",
-      "description": "Press Super + H from anywhere."
+      "description": "Press Super + P from anywhere."
     },
     "reuse": {
       "title": "Reuse",
@@ -104,7 +104,7 @@
   "technology": {
     "label": "Built for Linux",
     "title": "Native, fast and respectful of your privacy.",
-    "description": "ClipH is built with modern technologies native to the Linux ecosystem. It requires no account and never sends your copied content to an external server.",
+    "description": "ClipH uses Rust, GTK 4, Libadwaita, SQLite and XDG portals. It requires no account and never sends your clipboard data to an external server.",
     "noCloud": {
       "title": "No forced cloud",
       "description": "Your clipboard history remains on your computer, keeping you in control of your personal data."
@@ -115,12 +115,12 @@
     }
   },
   "download": {
-    "label": "Download ClipH",
+    "label": "Install ClipH",
     "title": "Your clipboard deserves better.",
-    "description": "Download ClipH for Ubuntu and Debian. No account, subscription or compilation required.",
-    "package": "AMD64 `.deb` package",
+    "description": "Install ClipH using the recommended Flatpak or the native Debian package. The installation center guides you for your distribution.",
+    "package": "Flatpak and `.deb` package",
     "downloads": "{count} downloads",
-    "license": "MIT License"
+    "license": "GPL-3.0-or-later License"
   },
   "footer": {
     "releaseNotes": "Release notes"

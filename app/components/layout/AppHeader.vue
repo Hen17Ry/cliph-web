@@ -19,19 +19,19 @@ const {
 const navigation = computed(() => [
   {
     label: t('nav.features'),
-    href: '#features',
+    href: '/#features',
   },
   {
     label: t('nav.usage'),
-    href: '#usage',
+    href: '/#usage',
   },
   {
     label: t('nav.technology'),
-    href: '#technology',
+    href: '/#technology',
   },
   {
     label: t('nav.download'),
-    href: '#download',
+    href: '/download',
   },
 ])
 
@@ -80,13 +80,13 @@ async function switchLanguage() {
       "
       :aria-label="t('aria.navigation')"
     >
-      <a
-        href="#top"
+      <NuxtLink
+        to="/"
         :aria-label="t('aria.home')"
         @click="closeMenu"
       >
         <AppLogo />
-      </a>
+      </NuxtLink>
 
       <div
         class="
@@ -142,8 +142,8 @@ async function switchLanguage() {
           <Github class="size-4.5" />
         </a>
 
-        <a
-          href="#download"
+        <NuxtLink
+          to="/download"
           class="
             hidden rounded-full bg-white
             px-5 py-2.5 text-[13px]
@@ -153,7 +153,7 @@ async function switchLanguage() {
           "
         >
           {{ t('nav.download') }}
-        </a>
+        </NuxtLink>
 
         <button
           type="button"
